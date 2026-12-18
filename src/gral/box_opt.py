@@ -97,12 +97,13 @@ def add_basis_constraint(model, X, basis):
 
 def add_pitch_grid_constraint(model, scale, X, pitch_grid_tol):
     cents = {s: round(R * 1200 * math.log2(s)) for s in scale}
+    cents_ub = max(cents.values()) + R * pitch_grid_tol
 
-    g = model.new_int_vars(DIRECTIONS, name="g", bounds=(0, R * 1200))
+    g = model.new_int_vars(DIRECTIONS, name="g", bounds=(0, cents_ub))
 
-    pitch = model.new_int_vars(scale, name="pitch", bounds=(0, R * 1200))
+    pitch = model.new_int_vars(scale, name="pitch", bounds=(0, cents_ub))
     abs_pitch_diff = model.new_int_vars(
-        scale, name="abs_pitch_diff", bounds=(0, R * 1200)
+        scale, name="abs_pitch_diff", bounds=(0, cents_ub)
     )
     for s in scale:
         model.add_constraint(
@@ -115,7 +116,7 @@ def add_pitch_grid_constraint(model, scale, X, pitch_grid_tol):
             abs_pitch_diff[s] <= R * pitch_grid_tol, name=f"max_abs_pitch_diff[{s}]"
         )
 
-    gX = model.new_int_vars(X, name="gX", bounds=(-R * M * 1200, R * M * 1200))
+    gX = model.new_int_vars(X, name="gX", bounds=(-M * cents_ub, M * cents_ub))
     for d, s in gX:
         model.add_multiplication_equality(gX[d, s], [g[d], X[d, s]]).with_name(
             f"def_gX[{d},{s}]"
