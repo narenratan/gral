@@ -173,6 +173,218 @@ Wrote baglama-template.csv
 
 """,
         ),
+        # Finds Wilson's template for Fig 24 D'alessandro (all 38 notes)
+        (
+            "xen12-wilson-24-dalessandro.scl",
+            "-w 0 1",
+            """
+*          121/64     *          *          *          *          *          *         
+
+*          3465/2048  231/128    495/256    *          *          *          *         
+
+*          385/256    77/48      55/32      945/512    63/32      *          *         
+
+10395/8192 693/512    1485/1024  99/64      105/64     7/4        15/8       2/1       
+
+1155/1024  77/64      165/128    11/8       189/128    405/256    27/16      *         
+
+2079/2048  4455/4096  297/256    315/256    21/16      45/32      3/2        *         
+
+*          *          33/32      35/32      7/6        5/4        945/704    *         
+
+*          *          *          *          135/128    9/8        *          *         
+
+*          *          *          *          *          1/1        *          *         
+
+
+
+
+*          *          7/4        *          2/1       
+
+11/8       *          *          *          *         
+
+*          *          *          3/2        *         
+
+*          *          5/4        *          *         
+
+*          *          *          *          *         
+
+*          *          1/1        *          *         
+
+
+
+Wrote xen12-wilson-24-dalessandro-template.csv
+
+"""
+        ),
+        # Finds a different template for genus 1*3*5*7*9*11 (32 note subset of D'alessandro)
+        #
+        # Without specifying a basis, there are multiple optimal solutions
+        # (specifying a basis avoids a flaky test).
+        (
+            "xen12-wilson-20b-genus.scl",
+            "-w 0 1 -b 3/2 2/1",
+            """
+*          *          *          *          231/128    *          *          *          *         
+
+*          77/64      693/512    385/256    3465/2048  7/4        63/32      *          *         
+
+2079/2048  1155/1024  10395/8192 21/16      189/128    105/64     945/512    *          *         
+
+*          *          35/32      315/256    11/8       99/64      55/32      495/256    2/1       
+
+*          *          33/32      297/256    165/128    1485/1024  3/2        27/16      15/8      
+
+*          *          *          1/1        9/8        5/4        45/32      *          *         
+
+*          *          *          *          135/128    *          *          *          *         
+
+
+
+
+*          *          7/4        *          *          *         
+
+*          *          *          *          *          *         
+
+*          11/8       *          *          *          2/1       
+
+*          *          *          3/2        *          *         
+
+1/1        *          5/4        *          *          *         
+
+
+
+Wrote xen12-wilson-20b-genus-template.csv
+
+"""
+        ),
+        # Finds the D'alessandro template for genus 1*3*5*7*9*11 with a loose pitch grid
+        # constraint (50 cents) and imposing that 3/2 and 2/1 form a basis.
+        #
+        # Musically these constraints are quite natural; the pitch grid makes the
+        # keyboard roughly isomorphic, and the 3/2, 2/1 basis means all keys can be
+        # reached moving by fifths and octaves (one interpretation of Bosanquet).
+        (
+            "xen12-wilson-20b-genus.scl",
+            "-w 0 1 -p 50 -b 3/2 2/1",
+            """
+*          3465/2048  231/128    495/256    *          *          *          *         
+
+*          385/256    *          55/32      945/512    63/32      *          *         
+
+10395/8192 693/512    1485/1024  99/64      105/64     7/4        15/8       2/1       
+
+1155/1024  77/64      165/128    11/8       189/128    *          27/16      *         
+
+2079/2048  *          297/256    315/256    21/16      45/32      3/2        *         
+
+*          *          33/32      35/32      *          5/4        *          *         
+
+*          *          *          *          135/128    9/8        *          *         
+
+*          *          *          *          *          1/1        *          *         
+
+
+
+
+*          *          7/4        *          2/1       
+
+11/8       *          *          *          *         
+
+*          *          *          3/2        *         
+
+*          *          5/4        *          *         
+
+*          *          *          *          *         
+
+*          *          1/1        *          *         
+
+
+
+Wrote xen12-wilson-20b-genus-template.csv
+
+"""
+        ),
+        # Finds Wilson's Partch mapping for Partch's scale minus 10/9 and 20/11 (41 tones)
+        (
+            "xen03-wilson-partch.scl",
+            "-w 0 1",
+            """
+*      *      64/33  *      *      *      *      *      *     
+
+*      18/11  12/7   9/5    40/21  2/1    *      *      *     
+
+*      16/11  32/21  8/5    27/16  16/9   15/8   160/81 *     
+
+*      9/7    27/20  10/7   3/2    11/7   5/3    7/4    11/6  
+
+12/11  8/7    6/5    14/11  4/3    7/5    40/27  14/9   *     
+
+*      81/80  16/15  9/8    32/27  5/4    21/16  11/8   *     
+
+*      *      *      1/1    21/20  11/10  7/6    11/9   *     
+
+*      *      *      *      *      *      33/32  *      *     
+
+
+
+
+*      *      2/1    *      *     
+
+*      *      *      *      *     
+
+*      3/2    *      *      7/4   
+
+*      *      *      *      *     
+
+*      *      5/4    *      11/8  
+
+1/1    *      *      *      *     
+
+
+
+Wrote xen03-wilson-partch-template.csv
+
+""",
+        ),
+        # Mapping for Partch's full scale (43 tones)
+        (
+            "xen03-secor-partch.scl",
+            "",
+            """
+*      *      20/11  *      15/8   40/21  64/33  160/81 2/1    *      *     
+
+*      *      *      18/11  5/3    27/16  12/7   7/4    16/9   9/5    11/6  
+
+*      *      10/7   16/11  40/27  3/2    32/21  14/9   11/7   8/5    *     
+
+*      5/4    14/11  9/7    21/16  4/3    27/20  11/8   7/5    *      *     
+
+12/11  10/9   9/8    8/7    7/6    32/27  6/5    11/9   *      *      *     
+
+*      *      1/1    81/80  33/32  21/20  16/15  *      11/10  *      *     
+
+
+
+
+*      *      *      *      *      *      *      2/1   
+
+*      *      *      *      *      *      7/4    *     
+
+*      *      *      *      3/2    *      *      *     
+
+5/4    *      *      *      *      *      11/8   *     
+
+*      *      *      *      *      *      *      *     
+
+*      1/1    *      *      *      *      *      *     
+
+
+
+Wrote xen03-secor-partch-template.csv
+
+""",
+        ),
     ],
     ids=lambda x: x if len(x) < 100 else "",
 )
